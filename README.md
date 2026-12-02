@@ -50,20 +50,20 @@ the ext4 persistence partition above instead.
 
 ## Build from source
 
-Requires a Debian 12 or Ubuntu host with `live-build`. Builds run outside the
-source tree, in `/var/tmp/olddeb-build`:
+The live-build configuration, hooks and scripts live in
+[olddeb-build](https://github.com/qqqqr250/olddeb-build):
 
 ```sh
-git clone https://github.com/qqqqr250/olddeb
-cd olddeb
+git clone https://github.com/qqqqr250/olddeb-build
+cd olddeb-build
 sudo ./scripts/build.sh i386            # or amd64
 sudo ./scripts/make-disk-image.sh i386
 sudo ./scripts/make-rootfs.sh i386
 ```
 
-Artifacts are written to `out/`. The full procedure, including persistence and
-QEMU tests, is in the [website](https://qqqqr250.github.io/olddeb) and the
-verification logs are in [`verification/`](verification/).
+Artifacts are written to `out/`. The full procedure is in the
+[website](https://qqqqr250.github.io/olddeb); boot and persistence evidence is
+in [olddeb-verification](https://github.com/qqqqr250/olddeb-verification).
 
 ## Notes
 

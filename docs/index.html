@@ -307,10 +307,12 @@ sha256sum -c SHA256SUMS
 
     <section id="build">
       <h2>Build it yourself</h2>
-      <p class="muted">Requires a Debian or Ubuntu host with live-build. The
-      scripts install what they need and build outside the source tree:</p>
-<pre>git clone https://github.com/qqqqr250/olddeb
-<span class="p">cd</span> olddeb
+      <p class="muted">The live-build source lives in
+      <a href="https://github.com/qqqqr250/olddeb-build">olddeb-build</a>.
+      Requires a Debian or Ubuntu host with live-build; the scripts install
+      what they need and build outside the source tree:</p>
+<pre>git clone https://github.com/qqqqr250/olddeb-build
+<span class="p">cd</span> olddeb-build
 <span class="p">sudo</span> ./scripts/build.sh i386      <span class="c"># or amd64</span>
 <span class="p">sudo</span> ./scripts/make-disk-image.sh i386
 <span class="p">sudo</span> ./scripts/make-rootfs.sh i386</pre>
@@ -332,7 +334,7 @@ sha256sum -c SHA256SUMS
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
-        <a href="https://github.com/qqqqr250/olddeb/tree/main/verification">Serial-console logs and screenshots →</a>
+        <a href="https://github.com/qqqqr250/olddeb-verification">Serial-console logs and screenshots →</a>
       </p>
     </section>
 
