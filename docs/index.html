@@ -197,23 +197,24 @@
   <div class="wrap">
 
     <div class="hero">
-      <div class="eyebrow">Debian 12 · bookworm · i386 + amd64</div>
+      <div class="eyebrow">Debian 12 · bookworm · i386 + amd64 · deshell desktop</div>
       <h1>A tiny Linux for computers that still have a job to do.</h1>
       <p class="lede">
-        OldDeb is a <strong>command-line-only</strong> live system for old PCs:
+        OldDeb is a <strong>command-line-first</strong> live system for old PCs:
         a BIOS-booting ISO with an installer and optional persistence, plus
-        disk images and rootfs tarballs. No desktop, no bloat, no surprises.
+        disk images and rootfs tarballs. It boots to a console — and
+        <strong>deshell</strong> gives it a real desktop when you want one.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/latest/download/olddeb-12-i386-cli.iso">Download i386 <small>506 MB</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/latest/download/olddeb-12-amd64-cli.iso">Download amd64 <small>540 MB</small></a>
+        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/latest/download/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/latest/download/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
         <a class="all" href="https://github.com/qqqqr250/olddeb/releases/latest">all artifacts &amp; checksums →</a>
       </div>
     </div>
 
     <figure class="shot">
-      <img src="assets/terminal.png" alt="OldDeb live session: login prompt, kernel banner and a short help message">
-      <figcaption>Live session, i386, 256 MB RAM — QEMU serial console.</figcaption>
+      <img src="assets/desktop.png" alt="The OldDeb desktop: deshell panel with launcher, workspaces, clock and power button above an Openbox-managed terminal">
+      <figcaption>The optional desktop — <code>startx</code> on the live ISO: Xorg, Openbox and deshell, i386, 512 MB RAM.</figcaption>
     </figure>
 
     <section id="why">
@@ -227,11 +228,12 @@
           Debian, supported until June 2028.</p>
         </div>
         <div class="card">
-          <span class="tag">cli only</span>
-          <h3>Nothing but a shell</h3>
-          <p>No desktop, no display manager, no browser. It boots to a login
-          prompt and stays out of the way. Every installed package is listed in
-          the release.</p>
+          <span class="tag">cli first</span>
+          <h3>A console, or a desktop</h3>
+          <p>It boots to a login prompt and stays out of the way. Run
+          <code>startx</code> for Xorg + Openbox + the deshell panel — no
+          display manager, no session bloat. Every package is listed in the
+          release.</p>
         </div>
         <div class="card">
           <span class="tag">live · install · persist</span>
@@ -247,22 +249,31 @@
           vm settings. Networking through dhcpcd, Wi-Fi with one command.</p>
         </div>
       </div>
+
+      <figure class="shot" style="margin-top:32px">
+        <img src="assets/launcher.png" alt="deshell application launcher showing Terminal, Install OldDeb to disk, htop, Midnight Commander and links2">
+        <figcaption><code>Super+Space</code> opens the deshell launcher; the installer is a normal launcher entry.</figcaption>
+      </figure>
     </section>
 
     <section id="install">
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v12 -R qqqqr250/olddeb
+gh release download v12.1 -R qqqqr250/olddeb
 sha256sum -c SHA256SUMS
-<span class="p">sudo</span> dd if=olddeb-12-i386-cli.iso of=/dev/sdX bs=4M status=progress conv=fsync
+<span class="p">sudo</span> dd if=olddeb-12-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
-<span class="c"># then boot the stick: user / live</span>
-<span class="p">sudo</span> install-to-disk</pre>
+<span class="c"># boot the stick: user / live</span>
+<span class="p">sudo</span> install-to-disk
+
+<span class="c"># or the desktop (Xorg + Openbox + deshell)</span>
+<span class="p">startx</span></pre>
       <p class="muted">The installer asks for the target disk, hostname, user and
       password, and installs GRUB. Everything on the target disk is erased.</p>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
+      <p class="muted">The raw images are in the v12 release:</p>
 <pre>zstd -d olddeb-12-i386.img.zst -o olddeb.img
 <span class="p">sudo</span> dd if=olddeb.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>;
@@ -291,17 +302,20 @@ sha256sum -c SHA256SUMS
           <tr><th>File</th><th>Size</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td>olddeb-12-i386-cli.iso</td><td>506 MB</td><td>live ISO + installer, 32-bit</td></tr>
-          <tr><td>olddeb-12-amd64-cli.iso</td><td>540 MB</td><td>live ISO + installer, 64-bit</td></tr>
-          <tr><td>olddeb-12-i386.img.zst</td><td>410 MB</td><td>raw MBR/ext4 disk image with GRUB</td></tr>
-          <tr><td>olddeb-12-amd64.img.zst</td><td>428 MB</td><td>raw MBR/ext4 disk image with GRUB</td></tr>
-          <tr><td>olddeb-12-i386-rootfs.tar.zst</td><td>414 MB</td><td>root filesystem tarball</td></tr>
-          <tr><td>olddeb-12-amd64-rootfs.tar.zst</td><td>430 MB</td><td>root filesystem tarball</td></tr>
-          <tr><td>SHA256SUMS</td><td>—</td><td>checksums for everything above</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>584 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>618 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>410 MB</td><td>raw MBR/ext4 disk image with GRUB</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>428 MB</td><td>raw MBR/ext4 disk image with GRUB</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>414 MB</td><td>root filesystem tarball</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>430 MB</td><td>root filesystem tarball</td></tr>
+          <tr><td>SHA256SUMS</td><td>—</td><td>checksums for the ISOs</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
-        <a href="https://github.com/qqqqr250/olddeb/releases/latest">Get them from the latest release →</a>
+        The two desktop ISOs are the <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.1">v12.1 release</a>.
+        The raw images and rootfs tarballs are unchanged from
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12">v12</a>
+        and stay CLI-only.
       </p>
     </section>
 
@@ -318,7 +332,7 @@ sha256sum -c SHA256SUMS
 <span class="p">sudo</span> ./scripts/make-rootfs.sh i386</pre>
       <p class="muted">Artifacts land in <code>out/</code>. The build is
       reproducible from a clean Debian 12 host; a full i386 build takes about
-      20 minutes on four cores.</p>
+      half an hour on four cores.</p>
     </section>
 
     <section id="verified">
@@ -326,8 +340,9 @@ sha256sum -c SHA256SUMS
       <table>
         <thead><tr><th>Test</th><th>Result</th></tr></thead>
         <tbody>
-          <tr><td>i386 ISO, 256 MB RAM</td><td class="ok">login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
-          <tr><td>amd64 ISO, 512 MB RAM</td><td class="ok">login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
+          <tr><td>i386 ISO, 256 MB RAM</td><td class="ok">console login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
+          <tr><td>amd64 ISO, 512 MB RAM</td><td class="ok">console login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
+          <tr><td>desktop, both ISOs</td><td class="ok"><code>startx</code> → Xorg, Openbox, deshell panel, launcher, xterm</td></tr>
           <tr><td>raw images</td><td class="ok">GRUB boots from disk, root on UUID</td></tr>
           <tr><td>persistence</td><td class="ok">file survived a reboot (2 layouts)</td></tr>
           <tr><td>Ventoy 1.1.18, BIOS</td><td class="ok">detected and booted in normal mode</td></tr>
