@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OldDeb — tiny, plain &amp; old-hardware-friendly Linux</title>
-<meta name="description" content="A Debian 12 based, command-line-only live system for old PCs. BIOS, i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs.">
+<meta name="description" content="A Debian 12 based, command-line-first live system for old PCs. BIOS, i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs, and an optional deshell desktop.">
 <meta property="og:title" content="OldDeb — tiny, plain &amp; old-hardware-friendly Linux">
-<meta property="og:description" content="Debian 12 bookworm · CLI only · BIOS · i386 + amd64">
+<meta property="og:description" content="Debian 12 bookworm · CLI first · optional desktop · BIOS · i386 + amd64">
 <meta property="og:image" content="https://qqqqr250.github.io/olddeb/assets/social-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Cpath d='M9 9v14M9 9h7a4 4 0 0 1 0 8H9m0 0h8a4 4 0 0 1 0 8H9' stroke='%238bd17c' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -206,15 +206,15 @@
         <strong>deshell</strong> gives it a real desktop when you want one.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/latest/download/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/latest/download/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
-        <a class="all" href="https://github.com/qqqqr250/olddeb/releases/latest">all artifacts &amp; checksums →</a>
+        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="all" href="https://github.com/qqqqr250/olddeb/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
 
     <figure class="shot">
       <img src="assets/desktop.png" alt="The OldDeb desktop: deshell panel with launcher, workspaces, clock and power button above an Openbox-managed terminal">
-      <figcaption>The optional desktop — <code>startx</code> on the live ISO: Xorg, Openbox and deshell, i386, 512 MB RAM.</figcaption>
+      <figcaption>The optional desktop — <code>startx</code> on a live ISO or disk image: Xorg, Openbox and deshell, i386, 512 MB RAM.</figcaption>
     </figure>
 
     <section id="why">
@@ -273,8 +273,9 @@ sha256sum -c SHA256SUMS
       password, and installs GRUB. Everything on the target disk is erased.</p>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
-      <p class="muted">The raw images are in the v12 release:</p>
-<pre>zstd -d olddeb-12-i386.img.zst -o olddeb.img
+      <p class="muted">The raw images are in the v12.2 release:</p>
+<pre>gh release download v12.2 -R qqqqr250/olddeb
+zstd -d olddeb-12-i386.img.zst -o olddeb.img
 <span class="p">sudo</span> dd if=olddeb.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>;
       <code>sudo</code> asks for the password, no autologin. The image grows to
@@ -304,18 +305,20 @@ sha256sum -c SHA256SUMS
         <tbody>
           <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>584 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
           <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>618 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>410 MB</td><td>raw MBR/ext4 disk image with GRUB</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>428 MB</td><td>raw MBR/ext4 disk image with GRUB</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>414 MB</td><td>root filesystem tarball</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>430 MB</td><td>root filesystem tarball</td></tr>
-          <tr><td>SHA256SUMS</td><td>—</td><td>checksums for the ISOs</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>482 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>507 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>490 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>510 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td>SHA256SUMS / MANIFEST.txt</td><td>—</td><td>checksums and sizes per release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
-        The two desktop ISOs are the <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.1">v12.1 release</a>.
-        The raw images and rootfs tarballs are unchanged from
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12">v12</a>
-        and stay CLI-only.
+        The two desktop ISOs are from the
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.1">v12.1 release</a>.
+        The raw images and rootfs tarballs are from
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.2">v12.2</a>
+        and include the same optional desktop. Every artifact boots to a
+        console; run <code>startx</code> for Xorg + Openbox + deshell.
       </p>
     </section>
 
@@ -343,7 +346,7 @@ sha256sum -c SHA256SUMS
           <tr><td>i386 ISO, 256 MB RAM</td><td class="ok">console login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
           <tr><td>amd64 ISO, 512 MB RAM</td><td class="ok">console login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
           <tr><td>desktop, both ISOs</td><td class="ok"><code>startx</code> → Xorg, Openbox, deshell panel, launcher, xterm</td></tr>
-          <tr><td>raw images</td><td class="ok">GRUB boots from disk, root on UUID</td></tr>
+          <tr><td>raw images (v12.2)</td><td class="ok">GRUB boots from disk, root on UUID, desktop via <code>startx</code></td></tr>
           <tr><td>persistence</td><td class="ok">file survived a reboot (2 layouts)</td></tr>
           <tr><td>Ventoy 1.1.18, BIOS</td><td class="ok">detected and booted in normal mode</td></tr>
         </tbody>

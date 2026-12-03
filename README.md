@@ -41,15 +41,16 @@ To install to a disk:
 sudo install-to-disk
 ```
 
-| Live ISO (v12.1) | Raw disk image (v12) | Rootfs tarball (v12) |
+| Live ISO (v12.1) | Raw disk image (v12.2) | Rootfs tarball (v12.2) |
 |---|---|---|
-| live system + installer + persistence + desktop | MBR/ext4 + GRUB, `dd` to disk | zstd tar of the root filesystem |
-| i386 584 MB · amd64 618 MB | i386 410 MB · amd64 428 MB | i386 414 MB · amd64 430 MB |
+| live system + installer + persistence + desktop | MBR/ext4 + GRUB, `dd` to disk, desktop included | zstd tar of the root filesystem, desktop included |
+| i386 584 MB · amd64 618 MB | i386 482 MB · amd64 507 MB | i386 490 MB · amd64 510 MB |
 
-The v12.1 live ISOs add the desktop and are otherwise the same system as v12.
-The raw images and rootfs tarballs are unchanged from v12: CLI-only, login
-`user` / `live`, `sudo` asks for the password, no autologin. On an installed
-system, log in on tty1 and run `startx` for the desktop.
+Every artifact is the same system: CLI first, with Xorg, Openbox and deshell a
+single `startx` away. The live ISOs are unchanged from v12.1; v12.2 rebuilds
+the raw images and rootfs tarballs from that desktop-enabled source. On the
+disk images, log in on tty1 as `user` / `live`; `sudo` asks for the password
+and there is no autologin. Run `startx` for the desktop.
 
 ## Persistence
 
