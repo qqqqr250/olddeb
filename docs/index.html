@@ -206,8 +206,8 @@
         <strong>deshell</strong> gives it a real desktop when you want one.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
         <a class="all" href="https://github.com/qqqqr250/olddeb/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
@@ -232,8 +232,10 @@
           <h3>A console, or a desktop</h3>
           <p>It boots to a login prompt and stays out of the way. Run
           <code>startx</code> for Xorg + Openbox + the deshell panel — no
-          display manager, no session bloat. Every package is listed in the
-          release.</p>
+          display manager, no session bloat. The desktop ships
+          <strong>Helium</strong> on amd64 and <strong>Firefox ESR</strong> on
+          i386; Helium starts at 512 MB (slow first launch) and is comfortable
+          with 1 GB. Every package is listed in the release.</p>
         </div>
         <div class="card">
           <span class="tag">live · install · persist</span>
@@ -260,7 +262,7 @@
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v12.1 -R qqqqr250/olddeb
+gh release download v12.3 -R qqqqr250/olddeb
 sha256sum -c SHA256SUMS
 <span class="p">sudo</span> dd if=olddeb-12-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
@@ -273,13 +275,31 @@ sha256sum -c SHA256SUMS
       password, and installs GRUB. Everything on the target disk is erased.</p>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
-      <p class="muted">The raw images are in the v12.2 release:</p>
-<pre>gh release download v12.2 -R qqqqr250/olddeb
+      <p class="muted">The raw images are in the v12.3 release:</p>
+<pre>gh release download v12.3 -R qqqqr250/olddeb
 zstd -d olddeb-12-i386.img.zst -o olddeb.img
 <span class="p">sudo</span> dd if=olddeb.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>;
       <code>sudo</code> asks for the password, no autologin. The image grows to
       fill the card if you resize the partition.</p>
+
+      <div class="note">
+        <strong>Updates.</strong> OldDeb components are Debian packages from
+        <code>https://qqqqr250.github.io/olddeb/repo</code>, so an installed
+        system updates in place with
+        <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
+        for a new OldDeb release. Installs older than v12.3 enable the
+        repository once with <code>sudo olddeb-enable-repo --install</code>
+        after installing the small <code>olddeb-repo</code> package.
+      </div>
+
+      <div class="note">
+        <strong>Browser.</strong> amd64 ships <a href="https://helium.computer/">Helium</a>
+        as the default browser; i386 ships 32-bit Firefox ESR, because Helium has
+        no 32-bit build. <code>xdg-open</code>, <code>x-www-browser</code> and
+        <code>$BROWSER</code> are wired to the default, and links2/w3m remain for
+        text-only use. Firefox ESR needs an SSE2-capable CPU.
+      </div>
 
       <div class="note">
         <strong>Persistence.</strong> Create an ext4 partition labelled
@@ -303,22 +323,22 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><th>File</th><th>Size</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>584 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.1/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>618 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>482 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>507 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>490 MB</td><td>root filesystem tarball, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.2/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>510 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>644 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>735 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>532 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>604 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>539 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>611 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-repo_12.3_all.deb">olddeb-repo_12.3_all.deb</a></td><td>3 KB</td><td>one-time repository bootstrap for v12.2 and older installs</td></tr>
           <tr><td>SHA256SUMS / MANIFEST.txt</td><td>—</td><td>checksums and sizes per release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
-        The two desktop ISOs are from the
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.1">v12.1 release</a>.
-        The raw images and rootfs tarballs are from
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.2">v12.2</a>
+        All six media artifacts are from the
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.3">v12.3 release</a>
         and include the same optional desktop. Every artifact boots to a
-        console; run <code>startx</code> for Xorg + Openbox + deshell.
+        console; run <code>startx</code> for Xorg + Openbox + deshell. Helium is
+        the default browser on amd64, Firefox ESR on i386.
       </p>
     </section>
 
@@ -346,9 +366,10 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>i386 ISO, 256 MB RAM</td><td class="ok">console login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
           <tr><td>amd64 ISO, 512 MB RAM</td><td class="ok">console login, DHCP/DNS, zram, earlyoom, sudo</td></tr>
           <tr><td>desktop, both ISOs</td><td class="ok"><code>startx</code> → Xorg, Openbox, deshell panel, launcher, xterm</td></tr>
-          <tr><td>raw images (v12.2)</td><td class="ok">GRUB boots from disk, root on UUID, desktop via <code>startx</code></td></tr>
+          <tr><td>raw images (v12.3)</td><td class="ok">GRUB boots from disk, root on UUID, desktop via <code>startx</code></td></tr>
           <tr><td>persistence</td><td class="ok">file survived a reboot (2 layouts)</td></tr>
           <tr><td>Ventoy 1.1.18, BIOS</td><td class="ok">detected and booted in normal mode</td></tr>
+          <tr><td>in-place updates (v12.3)</td><td class="ok">repo reachable, packages installed, <code>apt upgrade</code> clean</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
