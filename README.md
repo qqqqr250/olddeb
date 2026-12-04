@@ -13,7 +13,7 @@ and [download the latest release](https://github.com/qqqqr250/olddeb/releases/la
 ## Quick start
 
 ```sh
-gh release download v12.3 -R qqqqr250/olddeb
+gh release download v12.4 -R qqqqr250/olddeb
 sha256sum -c SHA256SUMS
 sudo dd if=olddeb-12-i386-desktop.iso of=/dev/sdX \
         bs=4M status=progress conv=fsync
@@ -43,15 +43,15 @@ To install to a disk:
 sudo install-to-disk
 ```
 
-| Live ISO (v12.3) | Raw disk image (v12.3) | Rootfs tarball (v12.3) |
+| Live ISO (v12.4) | Raw disk image (v12.4) | Rootfs tarball (v12.4) |
 |---|---|---|
 | live system + installer + persistence + desktop | MBR/ext4 + GRUB, `dd` to disk, desktop included | zstd tar of the root filesystem, desktop included |
-| i386 644 MB · amd64 735 MB | i386 532 MB · amd64 604 MB | i386 539 MB · amd64 611 MB |
+| i386 681 MB · amd64 735 MB | i386 531 MB · amd64 603 MB | i386 539 MB · amd64 611 MB |
 
-Every artifact is the same system: CLI first, with Xorg, Openbox and deshell a
-single `startx` away, and the `olddeb-*` update packages already installed. On
-the disk images, log in on tty1 as `user` / `live`; `sudo` asks for the
-password and there is no autologin. Run `startx` for the desktop.
+Every artifact is the same system, with the `olddeb-*` update packages already
+installed. The live ISO boots to a console: log in and run `startx` for Xorg,
+Openbox and deshell. The raw images autologin `user` on tty1 and start deshell
+automatically; `Ctrl+Alt+F2` gives a console and `sudo` asks for the password.
 
 ## Persistence
 
@@ -121,6 +121,36 @@ The repository is unsigned and served over HTTPS; apt trusts it explicitly.
 Reinstalling is only needed when the base distribution changes (for example
 Debian 12 → 13).
 
+The current package set is **12.4.1**, which adds the firewall below plus the
+installer-entry and browser-icon fixes. Systems still on 12.3 or 12.4 pick it
+up with the same `sudo apt update && sudo apt upgrade` and a reboot (or
+`sudo systemctl start olddeb-firewall`). Boot-to-desktop applies to new
+installs and the raw images; existing systems keep their login setting (the
+release notes show how to opt in).
+
+## Firewall
+
+Inbound connections are denied by default. `olddeb-base` ships
+`/etc/olddeb/firewall.nft` and enables `olddeb-firewall.service`, an nftables
+ruleset loaded at boot:
+
+- allowed: loopback, replies to outgoing connections, ICMP/ping, DHCP client
+  replies
+- denied: every other new inbound connection, including SSH on port 22
+- outbound: unrestricted
+
+SSH is installed but off, and it stays unreachable even after
+`sudo systemctl start ssh`. To allow it, uncomment `tcp dport 22 accept` in
+`/etc/olddeb/firewall.nft` and reload:
+
+```sh
+sudo systemctl reload olddeb-firewall
+```
+
+The unit is enabled during installation but never started by the package
+scripts, so upgrading over SSH cannot cut the session. It takes effect at the
+next boot.
+
 ## Notes
 
 - i686-class CPU minimum (no 486/Pentium I); 256 MB RAM boots, 512 MB is
@@ -129,6 +159,11 @@ Debian 12 → 13).
   older CPUs.
 - zram (50 %, zstd), earlyoom and volatile journald keep low-RAM machines
   usable; networking through `dhcpcd`.
+- Inbound connections are denied by default (`olddeb-firewall`); SSH is
+  installed but closed until explicitly allowed.
+- Installed raw images autologin `user` on tty1 and start the desktop;
+  `Ctrl+Alt+F2` gives a console and `sudo` still asks for the password. The
+  live ISO stays CLI-first, and the installer asks whether to enable this.
 - Debian 12 is the last bootable 32-bit Debian; LTS support ends June 2028.
 
 ## License

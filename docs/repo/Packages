@@ -1,14 +1,14 @@
 Package: olddeb-base
-Version: 12.4
+Version: 12.4.1
 Architecture: all
 Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 112
 Depends: zram-tools, earlyoom, dhcpcd-base, nftables, systemd, ca-certificates, whiptail
-Filename: ./olddeb-base_12.4_all.deb
-Size: 7972
-MD5sum: 65e7580250b100da3c0fda3aca38df8f
-SHA1: 5a9c8579cb0b36ffb97644a369d2ee2a8a866f30
-SHA256: 2841fc351ffce98ce34cf815f5ce0220dde0565adbc66f0ce1087805ee4861c4
+Filename: ./olddeb-base_12.4.1_all.deb
+Size: 8478
+MD5sum: 41ee70c773e5b916f8182fe8c7b08efc
+SHA1: f62e7ed655f6d4748f2aad414cbc22f8e42b10f9
+SHA256: 70121c74d19a19abbc606263209b75035584cb75e9ddb64a81fa0932d33774d1
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -18,16 +18,16 @@ Description: OldDeb base system helpers
  system for old PCs.
 
 Package: olddeb-browser
-Version: 12.4
-Architecture: i386
+Version: 12.4.1
+Architecture: amd64
 Maintainer: OldDeb <olddeb@users.noreply.github.com>
-Installed-Size: 24
-Depends: firefox-esr, xdg-utils
-Filename: ./olddeb-browser_12.4_i386.deb
-Size: 2646
-MD5sum: 49fa882b5e298d304a1a891698e8cf97
-SHA1: bb2858f5836052ecf6f9a15464f8beabe8f69c05
-SHA256: 79d3a0ac7a36388c6af868d5839f374f6d37d7abdf9e507bf659acd5ff501940
+Installed-Size: 420000
+Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
+Filename: ./olddeb-browser_12.4.1_amd64.deb
+Size: 4076
+MD5sum: e2ddb9b057a9d92f41630ff8bb447f11
+SHA1: 11291aaddf3bad6c9c00434d5524ff8f5e0f8499
+SHA256: 827ee3191e88085f3a0319e89bdc6d9f540476d9ff33c80d615a750c401f8416
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -38,16 +38,16 @@ Description: Default web browser for OldDeb
  build.
 
 Package: olddeb-browser
-Version: 12.4
-Architecture: amd64
+Version: 12.4.1
+Architecture: i386
 Maintainer: OldDeb <olddeb@users.noreply.github.com>
-Installed-Size: 420000
-Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
-Filename: ./olddeb-browser_12.4_amd64.deb
-Size: 3806
-MD5sum: 749f5e59cadcfb066a981dc760933e78
-SHA1: 9ed940b3e91ff71c7f0458f151b8b49d3894664e
-SHA256: d21321e0bbd832c578c07f3fefffd733d5ef387386ad82a57a61ef8408f83646
+Installed-Size: 24
+Depends: firefox-esr, xdg-utils
+Filename: ./olddeb-browser_12.4.1_i386.deb
+Size: 2684
+MD5sum: 732f01455828b28299ee9df5ee9483c9
+SHA1: e8e12a9a624a22ad63617dc10029ed8eda5020a4
+SHA256: bacac7ff8f6443de5d811ff428efcc23f93ec170b46ed15be6f052c622c2c2c4
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -58,17 +58,17 @@ Description: Default web browser for OldDeb
  build.
 
 Package: olddeb-desktop
-Version: 12.4
+Version: 12.4.1
 Architecture: all
 Maintainer: OldDeb <olddeb@users.noreply.github.com>
-Installed-Size: 260
+Installed-Size: 268
 Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils, xterm, openbox, menu, desktop-file-utils, adwaita-icon-theme, librsvg2-common, fonts-dejavu-core, xfonts-base, libgl1-mesa-dri, dbus-user-session, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-wnck-3.0, gir1.2-pango-1.0, xdg-utils
 Recommends: olddeb-base, olddeb-browser
-Filename: ./olddeb-desktop_12.4_all.deb
-Size: 31794
-MD5sum: 3e4574a883d735200181f01bc3c8fa98
-SHA1: 9dc602dcc7171b5b8411b7d585a8ebe6493851e6
-SHA256: 52058960350ed5a7264327c2dc072bbdb202f66014b4ab849a9446c069b28bb7
+Filename: ./olddeb-desktop_12.4.1_all.deb
+Size: 32126
+MD5sum: 3b0c46351aa2279f7d6067a988c7d07c
+SHA1: f36cb1c16a5cbaecc847a751ad221805e430288c
+SHA256: b8a4dcbd0b6fee492dd3f9883120759f3aab7941355d9d9ff16e968d9bf019c4
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -78,16 +78,16 @@ Description: OldDeb desktop session (Openbox + deshell)
  OldDeb application entries.
 
 Package: olddeb-repo
-Version: 12.4
+Version: 12.4.1
 Architecture: all
 Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 52
 Depends: apt, ca-certificates
-Filename: ./olddeb-repo_12.4_all.deb
-Size: 2480
-MD5sum: 81eb13096694127a1412012bb0b2c2eb
-SHA1: f7eb4cb163670088f67c76a4beac83d16df7fc1f
-SHA256: 5751c4ade6c6a74dc4e1dca6e12f9d88f697040d95c631d2ddede1a3f3c8941f
+Filename: ./olddeb-repo_12.4.1_all.deb
+Size: 2478
+MD5sum: 7aea097025ea3bc33dbc56247ce2106d
+SHA1: 465297f95bd44340eb577eb0ddd53342f4330bc5
+SHA256: ea4110ea8f36ac5de6d6b59bbcdad35bbeb739a6a627fbba92db451d9a2711a7
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
