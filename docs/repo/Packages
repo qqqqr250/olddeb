@@ -1,0 +1,97 @@
+Package: olddeb-base
+Version: 12.3
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 88
+Depends: zram-tools, earlyoom, dhcpcd-base, systemd, ca-certificates, whiptail
+Filename: ./olddeb-base_12.3_all.deb
+Size: 6916
+MD5sum: 99e70f7b1f57d941ea1bd1e1cb4e9acf
+SHA1: 48cdcf899b55fc2d64e556f88536bd06b0512e60
+SHA256: 4283072fec2cb5d13b3db656b2ef9113ed5cc2240a8e9b1bd56fb46dfdcdaf88
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb base system helpers
+ Installer, Wi-Fi helper, low-RAM tuning (zram, earlyoom, journald) and
+ branding for OldDeb, a Debian 12 based system for old PCs.
+
+Package: olddeb-browser
+Version: 12.3
+Architecture: amd64
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 420000
+Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
+Filename: ./olddeb-browser_12.3_amd64.deb
+Size: 3804
+MD5sum: 77da49538b2882ea3fcc3758e75b9992
+SHA1: 92b66b2073f991a9fb35bfb37f9696dc64c23bd7
+SHA256: dcb48d35833b45fb704e91097eca9301b76807e68e7bf937f7db1d97829dcc6b
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
+Package: olddeb-browser
+Version: 12.3
+Architecture: i386
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 24
+Depends: firefox-esr, xdg-utils
+Filename: ./olddeb-browser_12.3_i386.deb
+Size: 2648
+MD5sum: 719629b60536a67ef7fc8bc8ab549860
+SHA1: 5e2012f91d529834713fddb6e70d1063cb2576f7
+SHA256: c574e99f9de15d659a7b90bd09de4a86afa5a842fed5534473e5569a58c56f21
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
+Package: olddeb-desktop
+Version: 12.3
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 260
+Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils, xterm, openbox, menu, desktop-file-utils, adwaita-icon-theme, librsvg2-common, fonts-dejavu-core, xfonts-base, libgl1-mesa-dri, dbus-user-session, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-wnck-3.0, gir1.2-pango-1.0, xdg-utils
+Recommends: olddeb-base, olddeb-browser
+Filename: ./olddeb-desktop_12.3_all.deb
+Size: 31684
+MD5sum: 9c6f908bd93fb3ad869a9b5df4f767e8
+SHA1: 04f017ddf4df13a1ee996cb06c67bf43f3f9efc7
+SHA256: 618d348c9b71b88b92300be6253c74f9ac6cfb88ba3caabb02a29d05d09b6ae8
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb desktop session (Openbox + deshell)
+ The opt-in X session started by startx: Xorg, Openbox and the deshell panel,
+ launcher, notifications and tray. Ships the system-wide deshell and the
+ OldDeb application entries.
+
+Package: olddeb-repo
+Version: 12.3
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 52
+Depends: apt, ca-certificates
+Filename: ./olddeb-repo_12.3_all.deb
+Size: 2482
+MD5sum: 39f7af7a1b4b39c116bbc9c5c89a06a1
+SHA1: d89dd7d3fd649f702dadda14d4ae5c03af24874a
+SHA256: 6d124b6e85f3a99f7fda7046f50f7726cee1622ed7fc4e60f10528152fb0b59c
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb apt repository
+ Adds the OldDeb package repository and the olddeb-enable-repo helper, so
+ OldDeb components (desktop, browser, base files) update in place with
+ apt instead of needing a reinstall.
+
