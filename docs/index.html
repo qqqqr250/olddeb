@@ -251,6 +251,14 @@
           <p>zram swap (50 %, zstd), earlyoom, volatile journald and relaxed
           vm settings. Networking through dhcpcd, Wi-Fi with one command.</p>
         </div>
+        <div class="card">
+          <span class="tag">3d · fetch</span>
+          <h3>A spinning OldDeb logo</h3>
+          <p><code>fetch</code> renders the OldDeb logo as a rotating 3D
+          object with live system info. The 12.4.2 update adds it to
+          <code>olddeb-base</code>, so a normal upgrade installs it; future
+          media include it too.</p>
+        </div>
       </div>
 
       <figure class="shot" style="margin-top:32px">
@@ -274,7 +282,11 @@ sha256sum -c SHA256SUMS
 <span class="p">startx</span></pre>
       <p class="muted">The installer asks for the target disk, hostname, user and
       password, and whether to start the desktop automatically at boot (yes by
-      default). It installs GRUB, and everything on the target disk is erased.</p>
+      default). It installs GRUB, and everything on the target disk is erased.
+      Answer yes to the LUKS question to encrypt the system: <code>/boot</code>
+      stays unencrypted so GRUB can load the kernel, the rest is a LUKS2
+      container, and the initramfs asks for your passphrase at every boot. The
+      passphrase is separate from the user password.</p>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
       <p class="muted">The raw images are in the v12.4 release:</p>
@@ -293,10 +305,12 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
         for a new OldDeb release. Installs older than v12.3 enable the
         repository once with <code>sudo olddeb-enable-repo --install</code>
-        after installing the small <code>olddeb-repo</code> package. The 12.4.1
-        update brings the firewall, installer-entry and browser-icon fixes;
-        boot-to-desktop applies to new installs and the raw images, while
-        existing systems keep their login setting.
+        after installing the small <code>olddeb-repo</code> package. The 12.4.2
+        update adds optional LUKS full-disk encryption to the installer, the
+        <code>fetch</code> tool, and keeps the installed system's MOTD accurate
+        after an upgrade; 12.4.1 brought the firewall, installer-entry and
+        browser-icon fixes. Boot-to-desktop applies to new installs and the raw
+        images, while existing systems keep their login setting.
       </div>
 
       <div class="note">
@@ -310,10 +324,37 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
       </div>
 
       <div class="note">
+        <strong>fetch.</strong> The 12.4.2 update adds <code>fetch</code> to
+        <code>olddeb-base</code>, so <code>sudo apt upgrade</code> installs it
+        on existing systems; future media include it too. It is an animated 3D
+        logo with live system information. <code>olddeb-fetch</code> remains
+        as a small transitional package for the old
+        <code>sudo apt install olddeb-fetch</code> command. The default logo
+        lives in <code>/etc/fetch/logo.txt</code> and a user copy in
+        <code>~/.config/fetch/logo.txt</code> overrides it. The binary is
+        statically linked, so it does not pull in extra libraries.
+      </div>
+
+      <div class="note">
         <strong>Installer entry.</strong> “Install OldDeb to disk” appears only
         on live media. The installer removes it from the target disk, and the
         <code>olddeb-desktop</code> upgrade removes leftovers from existing
         installs.
+      </div>
+
+      <div class="note">
+        <strong>Encryption.</strong> The installer can put the root filesystem
+        in a LUKS2 container with an unencrypted <code>/boot</code>. The
+        passphrase is asked by the initramfs at every boot and can be changed
+        with <code>sudo cryptsetup luksChangeKey /dev/sda2</code> (use the
+        encrypted partition, normally the second one). Encryption
+        needs <code>cryptsetup</code> and <code>cryptsetup-initramfs</code>; the
+        installer fetches them when the live medium does not include them, so
+        older media need network access for this step. On the v12.4 ISO, run
+        <code>sudo apt update &amp;&amp; sudo apt upgrade</code> in the live
+        session before <code>sudo install-to-disk</code> to get the LUKS
+        option; the next media rebuild includes it directly. Raw disk images
+        are not encrypted.
       </div>
 
       <div class="note">
@@ -400,6 +441,9 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>persistence</td><td class="ok">file survived a reboot (2 layouts)</td></tr>
           <tr><td>Ventoy 1.1.18, BIOS</td><td class="ok">detected and booted in normal mode</td></tr>
           <tr><td>in-place updates (v12.4)</td><td class="ok">repo reachable, packages installed, <code>apt upgrade</code> clean</td></tr>
+          <tr><td>LUKS install (12.4.2)</td><td class="ok">LUKS2 root unlocked at boot, separate <code>/boot</code>, GRUB and initramfs</td></tr>
+          <tr><td>12.4.1 → 12.4.2 upgrade</td><td class="ok"><code>apt upgrade</code> installs <code>fetch</code>, MOTD and autologin preserved</td></tr>
+          <tr><td>fetch, amd64 + i386</td><td class="ok">static binary runs; transitional <code>olddeb-fetch</code> still installs</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">

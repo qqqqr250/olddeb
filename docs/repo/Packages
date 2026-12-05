@@ -17,6 +17,27 @@ Description: OldDeb base system helpers
  default-deny inbound firewall and branding for OldDeb, a Debian 12 based
  system for old PCs.
 
+Package: olddeb-base
+Version: 12.4.2
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 2388
+Depends: zram-tools, earlyoom, dhcpcd-base, nftables, systemd, ca-certificates, whiptail
+Breaks: olddeb-fetch (<< 2.3.0+olddeb2)
+Replaces: olddeb-fetch (<< 2.3.0+olddeb2)
+Filename: ./olddeb-base_12.4.2_all.deb
+Size: 880614
+MD5sum: 6db2690ec43b2af5fbf2bae74a5ff518
+SHA1: 4482052704b061c9d055a54f2fc129b671b1521a
+SHA256: 0e736ee4cd5aea942e8fb4cfcaa24d5b15dc0058cfebd55fa427bd939cf04f01
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb base system helpers
+ Installer, Wi-Fi helper, low-RAM tuning (zram, earlyoom, journald), a
+ default-deny inbound firewall, branding, and the fetch terminal tool for
+ OldDeb, a Debian 12 based system for old PCs.
+
 Package: olddeb-browser
 Version: 12.4.1
 Architecture: amd64
@@ -57,6 +78,46 @@ Description: Default web browser for OldDeb
  Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
  build.
 
+Package: olddeb-browser
+Version: 12.4.2
+Architecture: amd64
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 420000
+Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
+Filename: ./olddeb-browser_12.4.2_amd64.deb
+Size: 4078
+MD5sum: 8dd049838d6e182de0fd95f774553350
+SHA1: 62283b389e8f723798b3bffccb0bf2ad78c9668f
+SHA256: 0434ac42a8284b725d635dee0914fabab095e959e7c00e75bb77eccfb89d3bff
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
+Package: olddeb-browser
+Version: 12.4.2
+Architecture: i386
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 24
+Depends: firefox-esr, xdg-utils
+Filename: ./olddeb-browser_12.4.2_i386.deb
+Size: 2686
+MD5sum: 6d52ea9db40aa9b59d25a30013de2cd2
+SHA1: 64e6be5cb799287d47a30e19dcdaa5849fc24e81
+SHA256: f647d451de0ad8c1ba603c093922330c1263188cbbedba9e4194382b7aa60b25
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
 Package: olddeb-desktop
 Version: 12.4.1
 Architecture: all
@@ -77,6 +138,46 @@ Description: OldDeb desktop session (Openbox + deshell)
  launcher, notifications and tray. Ships the system-wide deshell and the
  OldDeb application entries.
 
+Package: olddeb-desktop
+Version: 12.4.2
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 268
+Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils, xterm, openbox, menu, desktop-file-utils, adwaita-icon-theme, librsvg2-common, fonts-dejavu-core, xfonts-base, libgl1-mesa-dri, dbus-user-session, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-wnck-3.0, gir1.2-pango-1.0, xdg-utils
+Recommends: olddeb-base, olddeb-browser
+Filename: ./olddeb-desktop_12.4.2_all.deb
+Size: 32104
+MD5sum: 71fbe85f5a756284f98c333db60500d6
+SHA1: 1c03a26c395321c64ef0c1bbc1b95f5f4c9d9fac
+SHA256: 80b1923193b2f3a783aff689c75bb226eac6732600b1f4153d39ce7e06ac0f84
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb desktop session (Openbox + deshell)
+ The opt-in X session started by startx: Xorg, Openbox and the deshell panel,
+ launcher, notifications and tray. Ships the system-wide deshell and the
+ OldDeb application entries.
+
+Package: olddeb-fetch
+Version: 2.3.0+olddeb2
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 1
+Depends: olddeb-base (>= 12.4.2)
+Filename: ./olddeb-fetch_2.3.0+olddeb2_all.deb
+Size: 1614
+MD5sum: 4a164a7558b25c4fbc07412e1b2a862d
+SHA1: facfa3bd974e5bfa04b6e1e4e312f02725f48056
+SHA256: 5346cbe2add3c15ddf28490a547883d230cddaab8c70b785b8bc730b277dbfec
+Section: utils
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: fetch terminal tool (transitional package)
+ fetch now ships in olddeb-base, which every OldDeb system already has, so
+ a normal `apt upgrade` delivers it. This small package exists so the
+ documented `apt install olddeb-fetch` command keeps working; it installs
+ olddeb-base and contains no files of its own.
+
 Package: olddeb-repo
 Version: 12.4.1
 Architecture: all
@@ -88,6 +189,25 @@ Size: 2478
 MD5sum: 7aea097025ea3bc33dbc56247ce2106d
 SHA1: 465297f95bd44340eb577eb0ddd53342f4330bc5
 SHA256: ea4110ea8f36ac5de6d6b59bbcdad35bbeb739a6a627fbba92db451d9a2711a7
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb apt repository
+ Adds the OldDeb package repository and the olddeb-enable-repo helper, so
+ OldDeb components (desktop, browser, base files) update in place with
+ apt instead of needing a reinstall.
+
+Package: olddeb-repo
+Version: 12.4.2
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 52
+Depends: apt, ca-certificates
+Filename: ./olddeb-repo_12.4.2_all.deb
+Size: 2478
+MD5sum: 39c660213f814340ab04436d56e329f2
+SHA1: 8603436a866486c39acedf8bddd7471e1ccc4faa
+SHA256: 7deb1d184a4e17821958ba012f3a83b939113eee5300a67457674c965461378b
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
