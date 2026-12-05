@@ -236,7 +236,8 @@
           <code>Ctrl+Alt+F2</code> for a console. The desktop ships
           <strong>Helium</strong> on amd64 and <strong>Firefox ESR</strong> on
           i386; Helium starts at 512 MB (slow first launch) and is comfortable
-          with 1 GB. Every package is listed in the release.</p>
+          with 1 GB. <strong>PCManFM</strong> is the file manager: small, GTK,
+          and at home on 256–512 MB. Every package is listed in the release.</p>
         </div>
         <div class="card">
           <span class="tag">live · install · persist</span>
@@ -305,12 +306,22 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
         for a new OldDeb release. Installs older than v12.3 enable the
         repository once with <code>sudo olddeb-enable-repo --install</code>
-        after installing the small <code>olddeb-repo</code> package. The 12.4.2
-        update adds optional LUKS full-disk encryption to the installer, the
+        after installing the small <code>olddeb-repo</code> package. The 12.4.3
+        update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.2
+        added optional LUKS full-disk encryption to the installer, the
         <code>fetch</code> tool, and keeps the installed system's MOTD accurate
         after an upgrade; 12.4.1 brought the firewall, installer-entry and
         browser-icon fixes. Boot-to-desktop applies to new installs and the raw
         images, while existing systems keep their login setting.
+      </div>
+
+      <div class="note">
+        <strong>Files.</strong> From 12.4.3, <code>olddeb-desktop</code> installs
+        <a href="https://packages.debian.org/bookworm/pcmanfm">PCManFM</a> as the
+        file manager. It is small and GTK-based, starts from the launcher or with
+        <code>pcmanfm</code>, and stays comfortable at 256–512 MB. It is a
+        deliberately lighter choice than KDE Dolphin, which needs the full
+        KDE Frameworks/Qt stack and around 1 GB of RAM.
       </div>
 
       <div class="note">
