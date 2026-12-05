@@ -311,10 +311,11 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         added optional LUKS full-disk encryption to the installer, the
         <code>fetch</code> tool, and keeps the installed system's MOTD accurate
         after an upgrade; 12.4.1 brought the firewall, installer-entry and
-        browser-icon fixes. PCManFM is a new package, so run
-        <code>sudo apt full-upgrade</code> (or
-        <code>sudo apt install pcmanfm</code>) once — plain
-        <code>apt upgrade</code> keeps the old desktop package back.
+        browser-icon fixes. PCManFM is a new package, but the normal
+        <code>sudo apt update &amp;&amp; sudo apt upgrade</code> installs it — the
+        <code>apt</code> command allows new dependencies
+        (<code>apt-get upgrade</code> does not). If the launcher does not show
+        it yet, restart the session: deshell scans applications at startup.
         Boot-to-desktop applies to new installs and the raw images, while
         existing systems keep their login setting.
       </div>
@@ -324,10 +325,11 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <a href="https://packages.debian.org/bookworm/pcmanfm">PCManFM</a> as the
         file manager. It is small and GTK-based, starts from the launcher or with
         <code>pcmanfm</code>, and stays comfortable at 256–512 MB. Because it is
-        a new package, run <code>sudo apt full-upgrade</code> once (or
-        <code>sudo apt install pcmanfm</code>); a plain <code>apt upgrade</code>
-        holds the desktop package back. PCManFM is a deliberately lighter choice
-        than KDE Dolphin, which needs the full KDE Frameworks/Qt stack and around
+        a new package, use <code>sudo apt upgrade</code> (not
+        <code>apt-get upgrade</code>), or install <code>pcmanfm</code> directly.
+        If the launcher does not show it yet, restart the session; deshell scans
+        applications at startup. PCManFM is a deliberately lighter choice than
+        KDE Dolphin, which needs the full KDE Frameworks/Qt stack and around
         1 GB of RAM.
       </div>
 
