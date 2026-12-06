@@ -308,7 +308,11 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         repository once with <code>sudo olddeb-enable-repo --install</code>
         after installing the small <code>olddeb-repo</code> package. The 12.4.3
         update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.4
-        adds the GVFS trash backend so its Trash can works; 12.4.2
+        adds the GVFS trash backend so its Trash can works; 12.4.5 adds the
+        remaining helpers: removable media, network shares, archive
+        extract/compress, a PolicyKit agent and the usual Places folders.
+        Upgrading a live session runs in RAM and needs about 1 GB for 12.4.5;
+        installed systems update on disk and stay fine at 512 MB. 12.4.2
         added optional LUKS full-disk encryption to the installer, the
         <code>fetch</code> tool, and keeps the installed system's MOTD accurate
         after an upgrade; 12.4.1 brought the firewall, installer-entry and
@@ -326,12 +330,19 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <a href="https://packages.debian.org/bookworm/pcmanfm">PCManFM</a> as the
         file manager. It is small and GTK-based, starts from the launcher or with
         <code>pcmanfm</code>, and stays comfortable at 256–512 MB. From 12.4.4
-        the desktop also pulls in <code>gvfs</code>, so the Trash can and
-        “Move to Trash” work without extra packages. Because it is
-        a new package, use <code>sudo apt upgrade</code> (not
-        <code>apt-get upgrade</code>), or install <code>pcmanfm</code> directly.
-        If the launcher does not show it yet, restart the session; deshell scans
-        applications at startup. PCManFM is a deliberately lighter choice than
+        the desktop pulls in <code>gvfs</code> for the Trash, and from 12.4.5 it
+        also installs the helpers that make the rest of the menus work:
+        <code>gvfs-backends</code> (removable media, phones, Windows/SFTP/NFS
+        shares, archives as folders), <code>gvfs-fuse</code> (GVFS paths for
+        non-GIO programs), <code>lxpolkit</code> (authorisation dialogs),
+        <code>xarchiver</code> and <code>p7zip-full</code> (extract/compress,
+        including 7z) and <code>xdg-user-dirs</code> (Documents, Downloads and
+        friends, seeded into the Places list). That is about 65 MiB of extra
+        packages. Use
+        <code>sudo apt update &amp;&amp; sudo apt upgrade</code>; <code>apt</code>
+        installs the new dependencies, <code>apt-get upgrade</code> does not.
+        Log out and start the session again afterwards so lxpolkit runs and the
+        Places folders appear. PCManFM is a deliberately lighter choice than
         KDE Dolphin, which needs the full KDE Frameworks/Qt stack and around
         1 GB of RAM.
       </div>
@@ -469,6 +480,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>fetch, amd64 + i386</td><td class="ok">static binary runs; transitional <code>olddeb-fetch</code> still installs</td></tr>
           <tr><td>PCManFM (12.4.3)</td><td class="ok">plain <code>apt upgrade</code> installs <code>pcmanfm</code>; launcher shows it with its icon after a restart</td></tr>
           <tr><td>Trash (12.4.4)</td><td class="ok"><code>gvfs</code> pulls in <code>gvfsd-trash</code>; <code>trash:///</code> lists discarded files</td></tr>
+          <tr><td>PCManFM helpers (12.4.5)</td><td class="ok">plain <code>apt upgrade</code> adds the GVFS backends, lxpolkit, xarchiver, p7zip and xdg-user-dirs; archives, network, USB mount, thumbnails, extract menu and Places folders work (amd64 + i386)</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">

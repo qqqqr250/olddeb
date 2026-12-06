@@ -80,6 +80,27 @@ Description: OldDeb base system helpers
  default-deny inbound firewall, branding, and the fetch terminal tool for
  OldDeb, a Debian 12 based system for old PCs.
 
+Package: olddeb-base
+Version: 12.4.5
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 2392
+Depends: zram-tools, earlyoom, dhcpcd-base, nftables, systemd, ca-certificates, whiptail
+Breaks: olddeb-fetch (<< 2.3.0+olddeb2)
+Replaces: olddeb-fetch (<< 2.3.0+olddeb2)
+Filename: ./olddeb-base_12.4.5_all.deb
+Size: 881340
+MD5sum: 9905ee60cc85c98911f6fba2d5319329
+SHA1: f4ee25c1915cb55302bef4876805e189f4a53e40
+SHA256: 796c1b062ab60101f4d09075ab9f569fed777daccaeba1bb6f8be96a4558d764
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb base system helpers
+ Installer, Wi-Fi helper, low-RAM tuning (zram, earlyoom, journald), a
+ default-deny inbound firewall, branding, and the fetch terminal tool for
+ OldDeb, a Debian 12 based system for old PCs.
+
 Package: olddeb-browser
 Version: 12.4.1
 Architecture: amd64
@@ -240,6 +261,46 @@ Description: Default web browser for OldDeb
  Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
  build.
 
+Package: olddeb-browser
+Version: 12.4.5
+Architecture: i386
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 24
+Depends: firefox-esr, xdg-utils
+Filename: ./olddeb-browser_12.4.5_i386.deb
+Size: 2684
+MD5sum: 4a0ebabe4cb6c1ec30e1fc477efd8741
+SHA1: 3ace9ba2f7288f2ffe49884fe71ae6b777bf2b10
+SHA256: 247dde4e9c19025e83d24e3aa70dfe2b38a1bbd337a29ea85b3749edf6c2cca7
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
+Package: olddeb-browser
+Version: 12.4.5
+Architecture: amd64
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 420000
+Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
+Filename: ./olddeb-browser_12.4.5_amd64.deb
+Size: 4074
+MD5sum: 33f44cff1f60704eafb0ec40385fb1d1
+SHA1: 874fecd9bc31ba631ec1b68a2b3679dc3b2450f1
+SHA256: 9da8eae7fb09a11da5ac775f4cf7cbf75491d80e28c752decc98fab51e0cda08
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
 Package: olddeb-desktop
 Version: 12.4.1
 Architecture: all
@@ -320,6 +381,26 @@ Description: OldDeb desktop session (Openbox + deshell)
  launcher, notifications and tray. Ships the system-wide deshell and the
  OldDeb application entries.
 
+Package: olddeb-desktop
+Version: 12.4.5
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 276
+Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils, xterm, openbox, menu, desktop-file-utils, adwaita-icon-theme, librsvg2-common, fonts-dejavu-core, xfonts-base, libgl1-mesa-dri, dbus-user-session, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-wnck-3.0, gir1.2-pango-1.0, xdg-utils, pcmanfm, gvfs, gvfs-backends, gvfs-fuse, lxpolkit, xarchiver, p7zip-full, xdg-user-dirs
+Recommends: olddeb-base, olddeb-browser
+Filename: ./olddeb-desktop_12.4.5_all.deb
+Size: 33448
+MD5sum: 6c7b9a2a4c7d20c6dde5a4c39796c949
+SHA1: 54ff8f15886b4acb3b813430d269ef51930e11c5
+SHA256: a421fe6fc8cf42b248045f28cefdd389af07d47b691da7888d70eeddad72c1c3
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb desktop session (Openbox + deshell)
+ The opt-in X session started by startx: Xorg, Openbox and the deshell panel,
+ launcher, notifications and tray. Ships the system-wide deshell and the
+ OldDeb application entries.
+
 Package: olddeb-fetch
 Version: 2.3.0+olddeb2
 Architecture: all
@@ -328,9 +409,9 @@ Installed-Size: 1
 Depends: olddeb-base (>= 12.4.2)
 Filename: ./olddeb-fetch_2.3.0+olddeb2_all.deb
 Size: 1616
-MD5sum: 28630c2062cc4e1a117fa067d274e201
-SHA1: 2eee9a1e6464dffddccdf9b9224f778efb0e1a1a
-SHA256: acdf66832910516434e0fdcc74ca511762f053c01391dacb7d52c0a507c29199
+MD5sum: b12972e1b3e95c11bdc0eea4f6bc986a
+SHA1: 238aba3be23dc3d997c22cb8d5cc637194c1ae17
+SHA256: e10d25f826f1962f89de4ca732a32822a03f0e68cd40c91928b3bce36aa9789c
 Section: utils
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -408,6 +489,25 @@ Size: 2478
 MD5sum: d51036916dba1074f41e5b1c15483abe
 SHA1: e4a9c6c9274204a10ced6abc1028993054169ec7
 SHA256: 7c2c0350ba8c79370538e07f08976bb50c1ce18bd57bb8efe821a8b1573c0271
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb apt repository
+ Adds the OldDeb package repository and the olddeb-enable-repo helper, so
+ OldDeb components (desktop, browser, base files) update in place with
+ apt instead of needing a reinstall.
+
+Package: olddeb-repo
+Version: 12.4.5
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 52
+Depends: apt, ca-certificates
+Filename: ./olddeb-repo_12.4.5_all.deb
+Size: 2478
+MD5sum: c91a4598d01e8ab8f09fd05a54b54642
+SHA1: c9671c843b878c2fc8f5642465ed859186623eda
+SHA256: cc114ef3ac62fcc0e2fb314858e632bd6f2dcc18d901840ac4cfa77b0662f0e7
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
