@@ -307,7 +307,8 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         for a new OldDeb release. Installs older than v12.3 enable the
         repository once with <code>sudo olddeb-enable-repo --install</code>
         after installing the small <code>olddeb-repo</code> package. The 12.4.3
-        update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.2
+        update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.4
+        adds the GVFS trash backend so its Trash can works; 12.4.2
         added optional LUKS full-disk encryption to the installer, the
         <code>fetch</code> tool, and keeps the installed system's MOTD accurate
         after an upgrade; 12.4.1 brought the firewall, installer-entry and
@@ -324,7 +325,9 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <strong>Files.</strong> From 12.4.3, <code>olddeb-desktop</code> installs
         <a href="https://packages.debian.org/bookworm/pcmanfm">PCManFM</a> as the
         file manager. It is small and GTK-based, starts from the launcher or with
-        <code>pcmanfm</code>, and stays comfortable at 256–512 MB. Because it is
+        <code>pcmanfm</code>, and stays comfortable at 256–512 MB. From 12.4.4
+        the desktop also pulls in <code>gvfs</code>, so the Trash can and
+        “Move to Trash” work without extra packages. Because it is
         a new package, use <code>sudo apt upgrade</code> (not
         <code>apt-get upgrade</code>), or install <code>pcmanfm</code> directly.
         If the launcher does not show it yet, restart the session; deshell scans
@@ -465,6 +468,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>12.4.1 → 12.4.2 upgrade</td><td class="ok"><code>apt upgrade</code> installs <code>fetch</code>, MOTD and autologin preserved</td></tr>
           <tr><td>fetch, amd64 + i386</td><td class="ok">static binary runs; transitional <code>olddeb-fetch</code> still installs</td></tr>
           <tr><td>PCManFM (12.4.3)</td><td class="ok">plain <code>apt upgrade</code> installs <code>pcmanfm</code>; launcher shows it with its icon after a restart</td></tr>
+          <tr><td>Trash (12.4.4)</td><td class="ok"><code>gvfs</code> pulls in <code>gvfsd-trash</code>; <code>trash:///</code> lists discarded files</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
