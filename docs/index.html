@@ -310,8 +310,11 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.4
         adds the GVFS trash backend so its Trash can works; 12.4.5 adds the
         remaining helpers: removable media, network shares, archive
-        extract/compress, a PolicyKit agent and the usual Places folders.
-        Upgrading a live session runs in RAM and needs about 1 GB for 12.4.5;
+        extract/compress, a PolicyKit agent and the usual Places folders; 12.4.6
+        adds <strong>full language support</strong>: every Debian locale, Noto
+        fonts for all common scripts, IBus input methods and the
+        <code>olddeb-language</code> helper.
+        Upgrading a live session runs in RAM and needs about 2 GB for 12.4.6;
         installed systems update on disk and stay fine at 512 MB. 12.4.2
         added optional LUKS full-disk encryption to the installer, the
         <code>fetch</code> tool, and keeps the installed system's MOTD accurate
@@ -345,6 +348,27 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         Places folders appear. PCManFM is a deliberately lighter choice than
         KDE Dolphin, which needs the full KDE Frameworks/Qt stack and around
         1 GB of RAM.
+      </div>
+
+      <div class="note">
+        <strong>Languages.</strong> From 12.4.6, <code>olddeb-base</code> pulls
+        in <code>locales-all</code>, so every Debian locale is compiled and
+        available; <code>olddeb-desktop</code> adds the Noto font families
+        (core, UI, CJK, colour emoji and mono) and the IBus input-method stack.
+        Change the system language and keyboard layout with
+        <code>sudo olddeb-language</code> (a menu, with “Other” for any
+        locale) or non-interactively, for example
+        <code>sudo olddeb-language de_DE.UTF-8 de</code>. It writes
+        <code>/etc/default/locale</code> and <code>/etc/default/keyboard</code>;
+        log out and back in (or reboot) so the desktop uses the new locale. The
+        installer asks for language and keyboard too. IBus starts with the X
+        session; add or switch engines such as Pinyin, Anthy, Hangul or the
+        m17n layouts in IBus Preferences. Noto Core already covers Arabic,
+        Hebrew, Indic, Thai, Tibetan and many other scripts; the extra Noto
+        weights are not installed to keep the download smaller. This adds
+        about 750 MB of packages, so a live-session upgrade needs about 2 GB of
+        RAM (see above). Firefox ESR on i386 uses Debian language packs if you add them;
+        Helium's own interface remains English.
       </div>
 
       <div class="note">
@@ -481,6 +505,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>PCManFM (12.4.3)</td><td class="ok">plain <code>apt upgrade</code> installs <code>pcmanfm</code>; launcher shows it with its icon after a restart</td></tr>
           <tr><td>Trash (12.4.4)</td><td class="ok"><code>gvfs</code> pulls in <code>gvfsd-trash</code>; <code>trash:///</code> lists discarded files</td></tr>
           <tr><td>PCManFM helpers (12.4.5)</td><td class="ok">plain <code>apt upgrade</code> adds the GVFS backends, lxpolkit, xarchiver, p7zip and xdg-user-dirs; archives, network, USB mount, thumbnails, extract menu and Places folders work (amd64 + i386)</td></tr>
+          <tr><td>Languages (12.4.6)</td><td class="ok">plain <code>apt upgrade</code> installs 502 locales, Noto fonts and 1424 IBus engines; <code>olddeb-language</code> selects German, the session starts with <code>de_DE.UTF-8</code>, a <code>de</code> keyboard and IBus, and PCManFM menus are German (amd64 + i386)</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
