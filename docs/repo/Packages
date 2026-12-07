@@ -132,10 +132,10 @@ Depends: zram-tools, earlyoom, dhcpcd-base, nftables, systemd, ca-certificates, 
 Breaks: olddeb-fetch (<< 2.3.0+olddeb2)
 Replaces: olddeb-fetch (<< 2.3.0+olddeb2)
 Filename: ./olddeb-base_12.4.7_all.deb
-Size: 885480
-MD5sum: 3a0f2557ec360121104bc3ed9db11b2c
-SHA1: bdea8190ced94c95509e109a3e8c0a8619592b82
-SHA256: b44db4ba1736360371a5da440b511f06382dbf543b6bcb44cd24c92565182656
+Size: 885486
+MD5sum: e5e60ab0815de69e7db51d7911dad947
+SHA1: beac8f0cab56a0b351a778c2e2d838a8857ff90f
+SHA256: b969388ef6fff598db9bcc25796b250b9fe9dfe1f43fc59b09a0d7328882ff92
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -392,10 +392,10 @@ Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 24
 Depends: firefox-esr, xdg-utils
 Filename: ./olddeb-browser_12.4.7_i386.deb
-Size: 2688
-MD5sum: 324e5f904d924abac2aa23bd78dbbd34
-SHA1: 6b82a304e467d31a044e9bef4476d62b3ed09d26
-SHA256: a824cc26c1d8c5feb96b3c86e31efa2fb9073ff2d5f7cbe35d6f3144b70feb96
+Size: 2686
+MD5sum: c8cc2522233ee65e78789e955644cfe7
+SHA1: 7fddc634e1ac964306b9a804ffe4f4c00035f23a
+SHA256: 7e87642c3f1ea42ab220d6120b279a604d34297bebc1af53dea7f62938b71048
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -412,10 +412,10 @@ Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 420000
 Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
 Filename: ./olddeb-browser_12.4.7_amd64.deb
-Size: 4080
-MD5sum: 348a002ec2703e7437dfa28b98fee07f
-SHA1: a7d6fb68b615bdf86d15113519e8a6c2791d359c
-SHA256: 6124e73e4081ae6ff17e3260021da83d9424845ef2d7fb565848c0f5cf386d7d
+Size: 4078
+MD5sum: db5efb4cca534d40071f7016e5ee15ad
+SHA1: d1f1f2a75371945af00c3d1b03cad2619a904b8f
+SHA256: fb6dd69037d564f1038bae510941148d4e4af6cbfecb3b7faae8d466242db947
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -554,10 +554,10 @@ Installed-Size: 380
 Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils, xterm, openbox, menu, desktop-file-utils, adwaita-icon-theme, librsvg2-common, fonts-dejavu-core, fonts-noto-core, fonts-noto-ui-core, fonts-noto-cjk, fonts-noto-color-emoji, fonts-noto-mono, xfonts-base, libgl1-mesa-dri, dbus-user-session, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-wnck-3.0, gir1.2-pango-1.0, locales-all, ibus, ibus-gtk, ibus-gtk3, ibus-m17n, ibus-libpinyin, ibus-anthy, ibus-hangul, ibus-table, im-config, xdg-utils, pcmanfm, gvfs, gvfs-backends, gvfs-fuse, lxpolkit, policykit-1, xarchiver, p7zip-full, xdg-user-dirs, systemd-timesyncd
 Recommends: olddeb-base, olddeb-browser
 Filename: ./olddeb-desktop_12.4.7_all.deb
-Size: 44320
-MD5sum: bd6e94b5de3e9b3fcb42ed750e0c79d1
-SHA1: 336006e0889f87c37cadfb73afcff69f4278ce22
-SHA256: 98396a61deb235ad4ed495a2333416c46c327f4cdbce9d54a747460e49d7d9a7
+Size: 44362
+MD5sum: 861c37a40a33b887476536ddcad6e885
+SHA1: cf6cbe81c131ef50b9b99c5003255816b4a4cfe1
+SHA256: d762eafdd92e295abfaf1dc810434c1e9afbbff1af0cafa657b91578c18c9692
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -575,10 +575,10 @@ Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 1
 Depends: olddeb-base (>= 12.4.2)
 Filename: ./olddeb-fetch_2.3.0+olddeb2_all.deb
-Size: 1616
-MD5sum: bec2e4544f352140ace4e1f1d05f6e57
-SHA1: 3b06608f19ee622c6a89e8b4a1fc9f229cda0824
-SHA256: 80fb286bb00c8e2161509b218cdce40e3b8cee8143975d93cc905e011adae409
+Size: 1620
+MD5sum: 81b10f08bfc58430a81cfa3c2f55422c
+SHA1: 7f23daf5ccce6561213369facd52f4f9344cd971
+SHA256: 9e9d0675d92610467cfe90175692521badc3daea32ab0849c7c3e7d9ffe78e04
 Section: utils
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -709,10 +709,10 @@ Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 52
 Depends: apt, ca-certificates
 Filename: ./olddeb-repo_12.4.7_all.deb
-Size: 2480
-MD5sum: 2a9215373fa8f863a992a07093797e7e
-SHA1: da6ae3adbbdb8d8908544b612e2e33e70d20da20
-SHA256: ebe50279b6dc55570cf31f0be67dc701612e8ed3c7b812a8bdafae0cd8f449be
+Size: 2482
+MD5sum: 4aef6cbc7ed37960c6e68d548c004179
+SHA1: 798e9ef07c8d4e4bf8406a3a50baa3a82aab90cc
+SHA256: fe9bd724ff666620b8162b8c56c3b3aa9c6d8eceece7859aa946d3908b66c93c
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
