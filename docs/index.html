@@ -217,6 +217,11 @@
       <figcaption>The optional desktop — Xorg, Openbox and deshell, i386, 512 MB RAM. Installed systems start it at boot; on the live ISO run <code>startx</code>.</figcaption>
     </figure>
 
+    <figure class="shot">
+      <img src="assets/settings.png" alt="OldDeb Settings showing the Language page with locale and keyboard menus and the six-page sidebar">
+      <figcaption>OldDeb Settings (12.4.7) — language and keyboard, appearance, display, Wi-Fi, date and time, and system information in one small GTK3 app.</figcaption>
+    </figure>
+
     <section id="why">
       <h2>Why it exists</h2>
       <div class="grid">
@@ -259,6 +264,14 @@
           object with live system info. The 12.4.2 update adds it to
           <code>olddeb-base</code>, so a normal upgrade installs it; future
           media include it too.</p>
+        </div>
+        <div class="card">
+          <span class="tag">settings</span>
+          <h3>One control center</h3>
+          <p><strong>OldDeb Settings</strong> covers language and keyboard,
+          wallpaper and panel colours, display resolution, Wi-Fi, time zone
+          and system information. It is a small GTK3 app and asks for
+          authentication only when a change needs root.</p>
         </div>
       </div>
 
@@ -308,12 +321,14 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         repository once with <code>sudo olddeb-enable-repo --install</code>
         after installing the small <code>olddeb-repo</code> package. The 12.4.3
         update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.4
-        adds the GVFS trash backend so its Trash can works; 12.4.5 adds the
+        adds the GVFS trash backend so its Trash works; 12.4.5 adds the
         remaining helpers: removable media, network shares, archive
         extract/compress, a PolicyKit agent and the usual Places folders; 12.4.6
         adds <strong>full language support</strong>: every Debian locale, Noto
         fonts for all common scripts, IBus input methods and the
-        <code>olddeb-language</code> helper.
+        <code>olddeb-language</code> helper; 12.4.7 adds <strong>OldDeb
+        Settings</strong>, a control center for language, appearance, display,
+        Wi-Fi and time.
         Upgrading a live session runs in RAM and needs about 2.5 GB for 12.4.6;
         installed systems update on disk and stay fine at 512 MB. 12.4.2
         added optional LUKS full-disk encryption to the installer, the
@@ -369,6 +384,20 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         about 750 MB of packages, so a live-session upgrade needs about 2.5 GB of
         RAM (see above). Firefox ESR on i386 uses Debian language packs if you add them;
         Helium's own interface remains English.
+      </div>
+
+      <div class="note">
+        <strong>Settings.</strong> The 12.4.7 update adds <strong>OldDeb
+        Settings</strong>, a small GTK3 control center in the launcher
+        (<code>olddeb-settings</code>). It covers language and keyboard,
+        wallpaper, accent colour and panel layout, display resolution and
+        rotation, Wi-Fi scanning and connection, time zone and automatic
+        network time, and system information. Language, time and Wi-Fi changes
+        ask for authentication through PolicyKit and the lxpolkit agent;
+        display and settings files are per user. Appearance changes are read
+        when the desktop starts, so log out and back in to apply them. Open a
+        single page with <code>olddeb-settings display</code> (or
+        <code>network</code>, <code>time</code>, <code>about</code>).
       </div>
 
       <div class="note">
@@ -506,6 +535,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>Trash (12.4.4)</td><td class="ok"><code>gvfs</code> pulls in <code>gvfsd-trash</code>; <code>trash:///</code> lists discarded files</td></tr>
           <tr><td>PCManFM helpers (12.4.5)</td><td class="ok">plain <code>apt upgrade</code> adds the GVFS backends, lxpolkit, xarchiver, p7zip and xdg-user-dirs; archives, network, USB mount, thumbnails, extract menu and Places folders work (amd64 + i386)</td></tr>
           <tr><td>Languages (12.4.6)</td><td class="ok">plain <code>apt upgrade</code> installs 502 locales, Noto fonts and 1424 IBus engines; <code>olddeb-language</code> selects German, the session starts with <code>de_DE.UTF-8</code>, a <code>de</code> keyboard and IBus, and PCManFM menus are German (amd64 + i386)</td></tr>
+          <tr><td>Settings (12.4.7)</td><td class="ok">plain <code>apt upgrade</code> installs the control center, <code>policykit-1</code> and <code>systemd-timesyncd</code>; all six pages render with the gear icon, and a time-zone change authenticated through the session's PolicyKit agent (amd64 + i386)</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
