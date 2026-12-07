@@ -123,6 +123,28 @@ Description: OldDeb base system helpers
  olddeb-language selection tool, and the fetch terminal tool for OldDeb, a
  Debian 12 based system for old PCs.
 
+Package: olddeb-base
+Version: 12.4.7
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 2408
+Depends: zram-tools, earlyoom, dhcpcd-base, nftables, systemd, ca-certificates, whiptail, locales-all
+Breaks: olddeb-fetch (<< 2.3.0+olddeb2)
+Replaces: olddeb-fetch (<< 2.3.0+olddeb2)
+Filename: ./olddeb-base_12.4.7_all.deb
+Size: 885480
+MD5sum: 3a0f2557ec360121104bc3ed9db11b2c
+SHA1: bdea8190ced94c95509e109a3e8c0a8619592b82
+SHA256: b44db4ba1736360371a5da440b511f06382dbf543b6bcb44cd24c92565182656
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb base system helpers
+ Installer, Wi-Fi helper, low-RAM tuning (zram, earlyoom, journald), a
+ default-deny inbound firewall, branding, all Debian locales, the
+ olddeb-language selection tool, and the fetch terminal tool for OldDeb, a
+ Debian 12 based system for old PCs.
+
 Package: olddeb-browser
 Version: 12.4.1
 Architecture: amd64
@@ -363,6 +385,46 @@ Description: Default web browser for OldDeb
  Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
  build.
 
+Package: olddeb-browser
+Version: 12.4.7
+Architecture: i386
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 24
+Depends: firefox-esr, xdg-utils
+Filename: ./olddeb-browser_12.4.7_i386.deb
+Size: 2688
+MD5sum: 324e5f904d924abac2aa23bd78dbbd34
+SHA1: 6b82a304e467d31a044e9bef4476d62b3ed09d26
+SHA256: a824cc26c1d8c5feb96b3c86e31efa2fb9073ff2d5f7cbe35d6f3144b70feb96
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
+Package: olddeb-browser
+Version: 12.4.7
+Architecture: amd64
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 420000
+Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
+Filename: ./olddeb-browser_12.4.7_amd64.deb
+Size: 4080
+MD5sum: 348a002ec2703e7437dfa28b98fee07f
+SHA1: a7d6fb68b615bdf86d15113519e8a6c2791d359c
+SHA256: 6124e73e4081ae6ff17e3260021da83d9424845ef2d7fb565848c0f5cf386d7d
+Section: web
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: Default web browser for OldDeb
+ On amd64 this installs Helium, the Chromium-based browser, under /opt/helium
+ and registers it as the default for http, https and HTML. On i386 it installs
+ Debian's 32-bit Firefox ESR and wires the same defaults. Helium has no 32-bit
+ build.
+
 Package: olddeb-desktop
 Version: 12.4.1
 Architecture: all
@@ -484,6 +546,28 @@ Description: OldDeb desktop session (Openbox + deshell)
  OldDeb application entries, PCManFM with its GVFS helpers, Noto fonts for
  all common scripts (including CJK and emoji), and IBus input methods.
 
+Package: olddeb-desktop
+Version: 12.4.7
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 380
+Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils, xterm, openbox, menu, desktop-file-utils, adwaita-icon-theme, librsvg2-common, fonts-dejavu-core, fonts-noto-core, fonts-noto-ui-core, fonts-noto-cjk, fonts-noto-color-emoji, fonts-noto-mono, xfonts-base, libgl1-mesa-dri, dbus-user-session, python3-gi, python3-cairo, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-wnck-3.0, gir1.2-pango-1.0, locales-all, ibus, ibus-gtk, ibus-gtk3, ibus-m17n, ibus-libpinyin, ibus-anthy, ibus-hangul, ibus-table, im-config, xdg-utils, pcmanfm, gvfs, gvfs-backends, gvfs-fuse, lxpolkit, policykit-1, xarchiver, p7zip-full, xdg-user-dirs, systemd-timesyncd
+Recommends: olddeb-base, olddeb-browser
+Filename: ./olddeb-desktop_12.4.7_all.deb
+Size: 44320
+MD5sum: bd6e94b5de3e9b3fcb42ed750e0c79d1
+SHA1: 336006e0889f87c37cadfb73afcff69f4278ce22
+SHA256: 98396a61deb235ad4ed495a2333416c46c327f4cdbce9d54a747460e49d7d9a7
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb desktop session (Openbox + deshell)
+ The opt-in X session started by startx: Xorg, Openbox and the deshell panel,
+ launcher, notifications and tray. Ships the system-wide deshell, the OldDeb
+ Settings control center and application entries, PCManFM with its GVFS
+ helpers, Noto fonts for all common scripts (including CJK and emoji), and
+ IBus input methods.
+
 Package: olddeb-fetch
 Version: 2.3.0+olddeb2
 Architecture: all
@@ -491,10 +575,10 @@ Maintainer: OldDeb <olddeb@users.noreply.github.com>
 Installed-Size: 1
 Depends: olddeb-base (>= 12.4.2)
 Filename: ./olddeb-fetch_2.3.0+olddeb2_all.deb
-Size: 1618
-MD5sum: 4351bf4bebec25fe86185b646c33dab8
-SHA1: 6bcec3981f063147062ff2684273c8352e2a987d
-SHA256: 7f825aad406fb784f739c833f8c894623798de69ee6f0a980d3123d1df50e44a
+Size: 1616
+MD5sum: bec2e4544f352140ace4e1f1d05f6e57
+SHA1: 3b06608f19ee622c6a89e8b4a1fc9f229cda0824
+SHA256: 80fb286bb00c8e2161509b218cdce40e3b8cee8143975d93cc905e011adae409
 Section: utils
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
@@ -610,6 +694,25 @@ Size: 2482
 MD5sum: ef40034445d151336ee02ecc42d16aec
 SHA1: 9f858d6bc9eed83547c13cc2363117171b85855e
 SHA256: 53368d19bf002682164857611e78ad35817935cc8bb59eab7aee97b284074c74
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/olddeb
+Description: OldDeb apt repository
+ Adds the OldDeb package repository and the olddeb-enable-repo helper, so
+ OldDeb components (desktop, browser, base files) update in place with
+ apt instead of needing a reinstall.
+
+Package: olddeb-repo
+Version: 12.4.7
+Architecture: all
+Maintainer: OldDeb <olddeb@users.noreply.github.com>
+Installed-Size: 52
+Depends: apt, ca-certificates
+Filename: ./olddeb-repo_12.4.7_all.deb
+Size: 2480
+MD5sum: 2a9215373fa8f863a992a07093797e7e
+SHA1: da6ae3adbbdb8d8908544b612e2e33e70d20da20
+SHA256: ebe50279b6dc55570cf31f0be67dc701612e8ed3c7b812a8bdafae0cd8f449be
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/olddeb
