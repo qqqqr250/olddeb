@@ -224,7 +224,7 @@
 
     <figure class="shot">
       <img src="assets/store.png" alt="OldDeb Store showing featured applications and categories in a GTK3 window">
-      <figcaption>OldDeb Store (12.4.8) — curated picks, categories and full-archive search, with install, remove and an Updates page, all through PolicyKit.</figcaption>
+      <figcaption>OldDeb Store (12.4.9) — 218 curated applications, categories and full-archive search, with install, remove and an Updates page, all through PolicyKit.</figcaption>
     </figure>
 
     <section id="why">
@@ -282,9 +282,9 @@
           <span class="tag">store</span>
           <h3>Install apps without the terminal</h3>
           <p><strong>OldDeb Store</strong> is a small GTK3 installer for the
-          Debian archive: curated picks, categories, search, package details,
-          install and remove buttons, and an Updates page with one-click
-          upgrades.</p>
+          Debian archive: 218 curated applications in nine categories, search,
+          package details, install and remove buttons, and an Updates page with
+          one-click upgrades.</p>
         </div>
       </div>
 
@@ -341,8 +341,9 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         fonts for all common scripts, IBus input methods and the
         <code>olddeb-language</code> helper; 12.4.7 adds <strong>OldDeb
         Settings</strong>, a control center for language, appearance, display,
-        Wi-Fi and time; 12.4.8 adds <strong>OldDeb Store</strong>, a graphical
-        application installer with an Updates page.
+        Wi-Fi and time; 12.4.8 added <strong>OldDeb Store</strong>, a graphical
+        application installer with an Updates page, and 12.4.9 expands its
+        catalogue to 218 applications.
         Upgrading a live session runs in RAM and needs about 2.5 GB for 12.4.6;
         installed systems update on disk and stay fine at 512 MB. 12.4.2
         added optional LUKS full-disk encryption to the installer, the
@@ -415,8 +416,9 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
       </div>
 
       <div class="note">
-        <strong>Store.</strong> The 12.4.8 update adds <strong>OldDeb
-        Store</strong> (<code>olddeb-store</code>) to the launcher. The front
+        <strong>Store.</strong> The 12.4.8 update added <strong>OldDeb
+        Store</strong> (<code>olddeb-store</code>) to the launcher; 12.4.9
+        expands its curated catalogue to 218 applications. The front
         page has featured applications and nine categories, and the search box
         looks through every package in the configured Debian archive. Package
         pages show the version, download and installed size, section and
@@ -572,6 +574,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>Settings (12.4.7)</td><td class="ok">plain <code>apt upgrade</code> installs the control center, <code>policykit-1</code> and <code>systemd-timesyncd</code>; all six pages render with the gear icon, and a time-zone change authenticated through the session's PolicyKit agent (amd64 + i386)</td></tr>
           <tr><td>Display (12.4.7)</td><td class="ok">applied 1024×768 and saved it per user, reopened with the mode and rotation selected, kept a left rotation across an X restart via <code>xinitrc</code>, and Reset to Automatic restored 1280×800 (amd64)</td></tr>
           <tr><td>Store (12.4.8)</td><td class="ok">plain <code>apt upgrade</code> installs the store; curated home, categories, search, details and protected-package views render; installing and removing a package and upgrading another one run through <code>pkexec</code> and the session's lxpolkit agent, and the updates page lists the pending version (amd64 + i386)</td></tr>
+          <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
