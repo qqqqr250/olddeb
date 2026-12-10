@@ -206,8 +206,8 @@
         installed systems start <strong>deshell</strong> automatically.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
         <a class="all" href="https://github.com/qqqqr250/olddeb/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
@@ -225,6 +225,11 @@
     <figure class="shot">
       <img src="assets/store.png" alt="OldDeb Store showing featured applications and categories in a GTK3 window">
       <figcaption>OldDeb Store (12.4.9) — 218 curated applications, categories and full-archive search, with install, remove and an Updates page, all through PolicyKit.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <img src="assets/installer.png" alt="Install OldDeb wizard showing the disk, computer name, language, keyboard, desktop, SSH and encryption choices before installing">
+      <figcaption>Install OldDeb (12.5.0) — a GTK3 wizard for the disk, account, language and options, with a summary and live progress. The console installer stays available as <code>sudo install-to-disk</code>.</figcaption>
     </figure>
 
     <section id="why">
@@ -252,8 +257,10 @@
         <div class="card">
           <span class="tag">live · install · persist</span>
           <h3>Try it, keep it, move it</h3>
-          <p>Boot the ISO, log in, and run <code>sudo install-to-disk</code> for
-          a guided install. Or keep the live system on a stick with a
+          <p>Boot the ISO, run <code>startx</code> and open
+          <strong>Install OldDeb to disk</strong> for a GTK3 wizard with a
+          summary and progress bars, or run <code>sudo install-to-disk</code>
+          on the console. Or keep the live system on a stick with a
           <code>persistence</code> partition.</p>
         </div>
         <div class="card">
@@ -298,26 +305,31 @@
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v12.4 -R qqqqr250/olddeb
-sha256sum -c SHA256SUMS
+gh release download v12.5.0 -R qqqqr250/olddeb
+sha256sum -c SHA256SUMS-v12.5.0
 <span class="p">sudo</span> dd if=olddeb-12-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
-<span class="c"># boot the stick: user / live</span>
-<span class="p">sudo</span> install-to-disk
+<span class="c"># boot the stick: user / live, then start the desktop</span>
+startx
+<span class="c"># open "Install OldDeb to disk", or run the wizard from a console</span>
+olddeb-installer
 
-<span class="c"># or the desktop (Xorg + Openbox + deshell)</span>
-<span class="p">startx</span></pre>
-      <p class="muted">The installer asks for the target disk, hostname, user and
-      password, and whether to start the desktop automatically at boot (yes by
-      default). It installs GRUB, and everything on the target disk is erased.
-      Answer yes to the LUKS question to encrypt the system: <code>/boot</code>
-      stays unencrypted so GRUB can load the kernel, the rest is a LUKS2
-      container, and the initramfs asks for your passphrase at every boot. The
-      passphrase is separate from the user password.</p>
+<span class="c"># the text installer is still there</span>
+<span class="p">sudo</span> install-to-disk</pre>
+      <p class="muted">The graphical wizard asks for the target disk, hostname,
+      user and password, language, keyboard, whether to start the desktop
+      automatically at boot (yes by default), SSH and encryption. It shows a
+      summary of those choices before erasing anything and then reports
+      progress stage by stage. The text installer asks the same questions on
+      the console. Both install GRUB, and everything on the target disk is
+      erased. Answer yes to the LUKS question to encrypt the system:
+      <code>/boot</code> stays unencrypted so GRUB can load the kernel, the
+      rest is a LUKS2 container, and the initramfs asks for your passphrase at
+      every boot. The passphrase is separate from the user password.</p>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
-      <p class="muted">The raw images are in the v12.4 release:</p>
-<pre>gh release download v12.4 -R qqqqr250/olddeb
+      <p class="muted">The raw images are in the v12.5.0 release:</p>
+<pre>gh release download v12.5.0 -R qqqqr250/olddeb
 zstd -d olddeb-12-i386.img.zst -o olddeb.img
 <span class="p">sudo</span> dd if=olddeb.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>.
@@ -343,7 +355,10 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         Settings</strong>, a control center for language, appearance, display,
         Wi-Fi and time; 12.4.8 added <strong>OldDeb Store</strong>, a graphical
         application installer with an Updates page, and 12.4.9 expands its
-        catalogue to 218 applications.
+        catalogue to 218 applications. 12.5.0 adds
+        <strong>Install OldDeb</strong>, a GTK3 graphical installer that runs
+        from the live desktop and still uses the same
+        <code>install-to-disk</code> engine as the text installer.
         Upgrading a live session runs in RAM and needs about 2.5 GB for 12.4.6;
         installed systems update on disk and stay fine at 512 MB. 12.4.2
         added optional LUKS full-disk encryption to the installer, the
@@ -515,19 +530,19 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><th>File</th><th>Size</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>681 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>735 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>531 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>603 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>539 MB</td><td>root filesystem tarball, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>611 MB</td><td>root filesystem tarball, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.4/olddeb-repo_12.4.1_all.deb">olddeb-repo_12.4.1_all.deb</a></td><td>3 KB</td><td>one-time repository bootstrap for v12.2 and older installs</td></tr>
-          <tr><td>SHA256SUMS / MANIFEST.txt</td><td>—</td><td>checksums and sizes per release</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>846 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>938 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>697 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>772 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>707 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>780 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-repo_12.4.1_all.deb">olddeb-repo_12.4.1_all.deb</a></td><td>3 KB</td><td>one-time repository bootstrap for v12.2 and older installs</td></tr>
+          <tr><td>SHA256SUMS-v12.5.0 / MANIFEST.txt</td><td>—</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
         All six media artifacts are from the
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.4">v12.4 release</a>
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.5.0">v12.5.0 release</a>
         and include the same optional desktop. The live ISO boots to a console;
         run <code>startx</code> for Xorg + Openbox + deshell. The raw images
         autologin <code>user</code> on tty1 and start the desktop automatically,
@@ -575,6 +590,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>Display (12.4.7)</td><td class="ok">applied 1024×768 and saved it per user, reopened with the mode and rotation selected, kept a left rotation across an X restart via <code>xinitrc</code>, and Reset to Automatic restored 1280×800 (amd64)</td></tr>
           <tr><td>Store (12.4.8)</td><td class="ok">plain <code>apt upgrade</code> installs the store; curated home, categories, search, details and protected-package views render; installing and removing a package and upgrading another one run through <code>pkexec</code> and the session's lxpolkit agent, and the updates page lists the pending version (amd64 + i386)</td></tr>
           <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
+          <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
